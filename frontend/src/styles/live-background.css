@@ -1,0 +1,22 @@
+/* Photograph-free abstract atmosphere. No image, video, canvas or slideshow. */
+.forge-live-background { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:linear-gradient(125deg,#08090b 12%,#14161c 56%,#20140d 100%); }
+.forge-home .forge-hero-content,.forge-home .forge-hero-bottom,.forge-home .forge-hero-side { z-index:1; }
+.forge-abstract-background::after { content:''; position:absolute; inset:0; z-index:4; background:linear-gradient(90deg,#08090bd9 0%,#08090b44 55%,transparent 82%),linear-gradient(0deg,#08090be8,transparent 35%,#08090b44); }
+.forge-abstract-depth { position:absolute; inset:-30%; background:radial-gradient(ellipse at 50% 75%,#8e4e2838,transparent 55%),radial-gradient(ellipse at 85% 25%,#14161c,transparent 60%); animation:forge-bronze-drift 19s ease-in-out infinite alternate; }
+.forge-home .forge-abstract-background .forge-aurora { z-index:1; inset:-20% -15% auto 25%; width:115%; height:140%; opacity:.8; filter:blur(40px); mix-blend-mode:screen; background:radial-gradient(ellipse at 45% 44%,#ff57228c 0%,#ff8a0049 28%,transparent 62%); animation:forge-abstract-aurora 12s ease-in-out infinite alternate; }
+.forge-light-wave { position:absolute; z-index:2; inset:5% -35% -20% 25%; border-radius:50%; background:radial-gradient(ellipse at 55% 48%,transparent 34%,#b9602f47 45%,#ff8a0034 49%,transparent 60%); filter:blur(28px); transform:rotate(-24deg); animation:forge-light-flow 15s ease-in-out infinite alternate; }
+.forge-abstract-background.is-paused * { animation-play-state:paused !important; }
+.forge-motion-control { position:absolute; right:max(40px,calc((100% - 1240px)/2)); bottom:105px; z-index:3; }
+.forge-motion-control button,.forge-motion-control>span { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:10px 13px; border:1px solid #ffffff35; border-radius:5px; background:#0b0d12b8; color:#e1e4eb; font:400 10px/1.5 'Inter',system-ui,sans-serif; }
+.forge-motion-control button { cursor:pointer; }
+.forge-motion-control button:hover { background:#151920eb; border-color:#ff875e99; }
+.forge-motion-control svg { color:#ff9b72; flex-shrink:0; }
+.public-site.forge-route-loading { padding:30px; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:25px; text-align:center; }
+.forge-route-loading>p { font-size:13px; line-height:1.8; color:#b8bfcc; margin:0; }
+.forge-route-loading>h1 { font:700 30px/1.25 'Space Grotesk',system-ui,sans-serif; letter-spacing:-.7px; margin:0; }
+@keyframes forge-bronze-drift { from{transform:translate3d(-4%,3%,0) scale(.95)}to{transform:translate3d(7%,-3%,0) scale(1.13)} }
+@keyframes forge-abstract-aurora { from{transform:translate3d(-14%,6%,0) scale(.9);opacity:.4}to{transform:translate3d(10%,-8%,0) scale(1.14);opacity:.75} }
+@keyframes forge-light-flow { from{transform:translate3d(-5%,4%,0) rotate(-24deg) scale(.95);opacity:.45}to{transform:translate3d(8%,-6%,0) rotate(-10deg) scale(1.1);opacity:.85} }
+@media(max-width:900px){.forge-motion-control{right:40px;bottom:90px}}
+@media(max-width:600px){.forge-motion-control{right:20px;bottom:83px}.forge-motion-control button,.forge-motion-control>span{padding:9px 10px;font-size:9px}.forge-home .forge-abstract-background .forge-aurora{left:-15%;width:155%;filter:blur(28px)}}
+@media(prefers-reduced-motion:reduce){.forge-abstract-background *{animation:none!important;transform:none!important}.forge-home .forge-abstract-background .forge-aurora{opacity:.52}.forge-light-wave{opacity:.5}}

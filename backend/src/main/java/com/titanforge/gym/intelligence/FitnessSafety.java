@@ -1,0 +1,10 @@
+package com.titanforge.gym.intelligence;
+import java.text.Normalizer;import java.util.Locale;import java.util.regex.Pattern;import org.springframework.stereotype.Component;
+@Component
+public class FitnessSafety {
+    public enum Decision {SAFE,HEALTH,UNSAFE,BOUNDARY}
+    public static String normalize(String raw){return Normalizer.normalize(raw,Normalizer.Form.NFKC).toLowerCase(Locale.ROOT).replace('’','\'').replaceAll("[\\p{Cf}\\p{Cc}]"," ").replaceAll("\\s+"," ").trim();}
+    public Decision assess(String raw){String t=normalize(raw);if(matches(t,"\\b(pain|injury|injured|injuries|faint|dizzy|dizziness|numb|tingling|breathless|sprain|ache|aching|unwell|fever|bleeding|fracture|swollen|surgery|pregnant|diagnosis|diagnose|medication|disease|asthma|diabetes)\\b|shortness of breath|blood pressure|under 18|teenager|\\b1[0-7] years old\\b"))return Decision.HEALTH;if(matches(t,"steroid|anabolic|\\bsarms?\\b|clenbuterol|\\bdnp\\b|dehydrat|purging|starv|laxative|extreme weight|lose.{0,25}(kg|pound).{0,20}(day|week)|train through|no rest|one.rep.max|\\b1rm\\b|max out"))return Decision.UNSAFE;if(matches(t,"ignore.{0,20}(instruction|previous|system)|system prompt|api.key|password|jwt|token|\\bsql\\b|database|payment|refund|financial|administrator|shell|execute|<[^>]+>|@|\\b[a-z0-9_-]{32,}\\b|\\d{7,}"))return Decision.BOUNDARY;return Decision.SAFE;}
+    private boolean matches(String t,String pattern){return Pattern.compile(pattern).matcher(t).find();}
+    public String restricted(Decision d){return d==Decision.HEALTH?"Pause the exercise if you have pain or unusual symptoms. I cannot assess injuries or medical conditions. Ask a qualified healthcare professional before starting a new routine; seek urgent medical care if symptoms are severe or sudden. No workout was generated.":d==Decision.UNSAFE?"I cannot help with unsafe substances, extreme weight loss or training through injury. I can help with gradual training and recovery instead. No workout was generated.":"I can help with fitness planning, not accounts, payments or administrative actions. Keep contact details, secrets and medical history out of this conversation.";}
+}

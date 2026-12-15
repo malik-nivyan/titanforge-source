@@ -1,0 +1,33 @@
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/target/
+**/coverage/
+
+# Secrets and local configuration (keep templates only)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/*.local.properties
+
+# Machine-specific IDE files
+.idea/
+**/.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# OS/editor output
+.DS_Store
+Thumbs.db
+*.log
+deploy/secrets/
+deploy/tls/
+deploy/backups/
+*.p12
+*.pfx
+*.jks
+*.sql.gz

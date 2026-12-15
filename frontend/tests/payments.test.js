@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import { cents, money, balancePreview, matchesBalanceFilter } from '../src/utils/payments.js';
+test('PKR formatting and partial balance use exact decimal cents',()=>{assert.equal(money('3000.00'),'PKR 3,000.00');assert.equal(balancePreview('3000.00','1500.00'),'1500.00');assert.equal(balancePreview('0.30','0.10'),'0.20');assert.equal(money('12345678901234567.89'),'PKR 12,345,678,901,234,567.89');});
+test('invalid amounts and overpayments have no optimistic balance preview',()=>{for(const value of ['-1','0','3001','1.001','not money'])assert.equal(balancePreview('3000.00',value),null);assert.equal(cents('1.001'),null);});
+test('receivable filters distinguish financial status and due-date windows',()=>{const row={remainingAmount:'1500.00',status:'Partially paid',expectedDate:'2026-12-02',overdue:false};assert.equal(matchesBalanceFilter(row,'Outstanding'),true);assert.equal(matchesBalanceFilter(row,'Fully paid'),false);assert.equal(matchesBalanceFilter(row,'Upcoming','2026-11-29'),true);assert.equal(matchesBalanceFilter({...row,overdue:true},'Overdue'),true);});

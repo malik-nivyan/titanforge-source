@@ -1,0 +1,14 @@
+title = "TitanForge release scan: vendor rules plus weak Spring configuration literals"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "titanforge-spring-literal"
+description = "Literal Spring DB password or JWT signing configuration, including weak values"
+regex = '''(?im)^\s*(?:spring\.datasource\.password|app\.jwt\.secret|jwt\.secret)\s*=\s*([^\s\r\n]+)'''
+secretGroup = 1
+entropy = 0
+[[rules.allowlists]]
+description = "Environment references and explicit template placeholders only"
+regexTarget = "secret"
+regexes = ['''^\$\{''', '''^<[^>]+>$''']

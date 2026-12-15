@@ -1,0 +1,20 @@
+{
+  "packages": [
+    {
+      "name": "agent-base",
+      "source": "https://raw.githubusercontent.com/TooTallNate/node-agent-base/c4b8ea2e1a11bae023bb09b708050a50418204e9/README.md",
+      "scope": "Verbatim license section from pinned upstream README"
+    },
+    {
+      "name": "https-proxy-agent",
+      "source": "https://raw.githubusercontent.com/TooTallNate/node-https-proxy-agent/d0d80cc0482f20495aa8595f802e1a9f3b1b3409/README.md",
+      "scope": "Verbatim license section from pinned upstream README"
+    },
+    {
+      "name": "victory-vendor",
+      "source": "https://raw.githubusercontent.com/FormidableLabs/victory/v36.9.2/LICENSE.txt",
+      "scope": "Parent project MIT license at exact release tag; vendored ISC/BSD notices separately retained"
+    }
+  ],
+  "vendoredNoticeCount": 13
+}

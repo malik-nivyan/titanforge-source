@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <defs><radialGradient id="forge"><stop stop-color="#ff5722" stop-opacity=".45"/><stop offset="1" stop-color="#08090b"/></radialGradient><linearGradient id="steel" x2="1" y2="1"><stop stop-color="#14161c"/><stop offset="1" stop-color="#08090b"/></linearGradient></defs>
+  <path fill="url(#steel)" d="M0 0h900v1200H0z"/>
+  <ellipse cx="760" cy="450" rx="700" ry="850" fill="url(#forge)"/>
+  <g stroke="#f5f5f5" stroke-opacity=".05" fill="none"><path d="M-300 900 900-300M-150 1050 1050-150M0 1200 1200 0M150 1350 1350 150"/></g>
+</svg>

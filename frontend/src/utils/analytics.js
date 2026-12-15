@@ -1,0 +1,3 @@
+export function exactMoney(value){if(value==null)return 'Not available';const text=String(value);if(!/^-?\d+(?:[.]\d{1,2})?$/.test(text))return 'Not available';const [whole,fraction='']=text.split('.');return 'PKR '+whole.replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+fraction.padEnd(2,'0');}
+export function analyticsParams({from='',to='',gymId=''}){if(from&&to&&from>to)throw Error('The start date must not follow the end date.');return{...(from?{from}:{}),...(to?{to}:{}),...(gymId?{gymId:Number(gymId)}:{})};}
+export const METHOD_LABELS={JAZZCASH:'JazzCash',EASYPAISA:'Easypaisa',BANK_TRANSFER:'Bank transfer',CASH:'Cash',CARD_POS:'Card / POS',MOBILE_WALLET_UNSPECIFIED:'Mobile wallet (legacy, unspecified)'};

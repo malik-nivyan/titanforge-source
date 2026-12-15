@@ -1,0 +1,7 @@
+// Optional local preview using Node's standard library only. Never an app backend.
+import {createServer}from'node:http';import fs from'node:fs/promises';import path from'node:path';import{fileURLToPath}from'node:url';
+const root=fileURLToPath(new URL('./',import.meta.url));const base=process.argv.find(x=>x.startsWith('--base='))?.slice(7)||'/';
+if(!/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(base))throw Error('Use a slash-delimited project prefix, for example --base=/TitanForge/');
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8','.json':'application/json'};
+const server=createServer(async(req,res)=>{try{if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}let url=new URL(req.url,'http://127.0.0.1');if(!url.pathname.startsWith(base)){res.writeHead(404);res.end();return;}let relative=decodeURIComponent(url.pathname.slice(base.length))||'index.html';const file=path.resolve(root,relative);if(!file.startsWith(path.resolve(root)+path.sep)||relative.includes('\0')){res.writeHead(403);res.end();return;}const contents=await fs.readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:contents);}catch{res.writeHead(404);res.end();}});
+server.listen(4174,'127.0.0.1',()=>console.log('Static showcase preview: http://127.0.0.1:4174'+base));

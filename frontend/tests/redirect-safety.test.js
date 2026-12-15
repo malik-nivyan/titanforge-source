@@ -1,0 +1,2 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{safeReturnTo}from'../src/auth/session.js';
+test('return paths reject backslashes and stripped control-character redirects',()=>{for(const value of ['/'+String.fromCharCode(92)+'outside.invalid','/\t/outside.invalid','/\n/outside.invalid','//outside.invalid','https://outside.invalid'])assert.equal(safeReturnTo(value,'/account'),'/account');assert.equal(safeReturnTo('/gyms?q=Fitness%20Club','/account'),'/gyms?q=Fitness%20Club');});

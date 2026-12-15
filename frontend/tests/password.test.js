@@ -1,0 +1,2 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{passwordBoundaryError}from'../src/auth/password.js';
+test('password byte boundary supports valid Unicode but rejects truncation aliases',()=>{assert.equal(passwordBoundaryError('a'.repeat(72)),'');assert.ok(passwordBoundaryError('a'.repeat(73)));assert.equal(passwordBoundaryError('é'.repeat(36)),'');assert.ok(passwordBoundaryError('é'.repeat(37)));});
